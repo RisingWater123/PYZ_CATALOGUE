@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PYZ Enterprises catalogue design prototype. Demo content only.">
+  <title>PYZ Enterprises — Catalogue Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="public-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="prototype-banner" role="note"><span>DESIGN PROTOTYPE · SAMPLE CONTENT ONLY · NOT A LIVE CATALOGUE</span><a href="admin.html">Open admin prototype ↗</a></div>
+  <header class="public-header">
+    <a class="brand" href="index.html" aria-label="PYZ Enterprises prototype home">
+      <span class="brand-logo" aria-hidden="true" hidden><img data-brand-logo alt="" hidden></span>
+      <span class="brand-copy"><strong data-brand-name>PYZ Enterprises</strong><small data-brand-tagline>Communications catalogue</small></span>
+    </a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav class="public-nav" id="public-nav" aria-label="Main navigation">
+      <a class="active" href="#catalogue">Catalogue</a>
+      <button class="button button-primary header-cta" type="button" data-open-inquiry>Request for quotation</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> Product catalogue</p>
+        <h1 id="hero-title">Explore communication equipment and related products.</h1>
+        <p class="hero-summary">Browse PYZ Enterprises listings or contact the team for product information. Prices are not shown.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-open-inquiry>Request for quotation <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="hero-visual featured-slider" id="featured-slider" role="region" aria-roledescription="carousel" aria-label="Featured products">
+        <div class="featured-slide" id="featured-slide" aria-live="polite"></div>
+        <p class="sr-only" id="featured-announcement" aria-live="polite"></p>
+        <div class="featured-controls">
+          <div class="featured-dots" id="featured-dots" role="group" aria-label="Choose a featured product"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Public catalogue</p><h2 id="catalogue-title">Catalogue</h2></div>
+        <p class="section-aside">Request product information or a quotation. Prices are not shown.</p>
+      </div>
+      <div class="catalogue-layout">
+        <aside class="catalogue-sidebar" aria-label="Catalogue categories">
+          <h3>Categories</h3>
+          <div class="category-filter-list" id="category-filters">
+            <button class="category-filter active" type="button" data-category="all" aria-pressed="true">All products <span>02</span></button>
+            <button class="category-filter" type="button" data-category="Two-way radios" aria-pressed="false">Two-way radios</button>
+            <button class="category-filter" type="button" data-category="Radio accessories" aria-pressed="false">Radio accessories</button>
+            <button class="category-filter" type="button" data-category="Antennas" aria-pressed="false">Antennas</button>
+            <button class="category-filter" type="button" data-category="Solar products" aria-pressed="false">Solar products</button>
+            <button class="category-filter" type="button" data-category="Safety equipment" aria-pressed="false">Safety equipment</button>
+            <button class="category-filter" type="button" data-category="Public address systems" aria-pressed="false">Public address systems</button>
+          </div>
+          <p class="sidebar-note">Browse by equipment category.</p>
+        </aside>
+        <div class="catalogue-main">
+          <div class="catalogue-toolbar">
+            <p class="catalogue-count" id="catalogue-count" aria-live="polite"></p>
+            <label class="search-field">
+              <span class="sr-only">Search sample products</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+              <input id="product-search" type="search" placeholder="Search the catalogue" autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+          </div>
+          <div class="catalogue-results" id="catalogue-results" aria-live="polite"></div>
+          <div class="empty-state" id="catalogue-empty" hidden>
+            <div class="empty-mark" aria-hidden="true">⌕</div>
+            <h3>No matching sample listings</h3>
+            <p>Try another search or category.</p>
+            <button class="button button-secondary" id="clear-filters" type="button">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry-band" aria-labelledby="inquiry-title">
+      <div>
+        <p class="eyebrow eyebrow-light">Need a quotation?</p>
+        <h2 id="inquiry-title">Tell us what you’re looking for.</h2>
+      </div>
+      <button class="button button-light" type="button" data-open-inquiry>Request for quotation <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-logo" aria-hidden="true" hidden><img data-brand-logo alt="" hidden></span><span class="brand-copy"><strong data-brand-name>PYZ Enterprises</strong><small data-brand-tagline>Communications catalogue</small></span></a>
+    <p>Prototype interface · Sample data only</p>
+  </footer>
+
+  <dialog class="modal" id="product-modal" aria-labelledby="product-modal-title">
+    <div class="modal-top"><span class="modal-kicker">Catalogue detail · demo</span><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <div id="product-modal-body"></div>
+  </dialog>
+  <dialog class="modal modal-narrow" id="inquiry-modal" aria-labelledby="inquiry-title-modal">
+    <div class="modal-top"><span class="modal-kicker">Inquiry concept · demo only</span><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <h2 id="inquiry-title-modal">Request for quotation</h2>
+    <p class="modal-intro">This form demonstrates the interface only. It does not send or store your details. Required fields and delivery method are still to be decided.</p>
+    <form id="demo-inquiry-form" class="form-stack">
+      <label for="demo-name">Name <span class="field-note">(demo field)</span></label>
+      <input id="demo-name" name="name" autocomplete="name" required>
+      <label for="demo-contact">Email or phone <span class="field-note">(demo field)</span></label>
+      <input id="demo-contact" name="contact" autocomplete="email" required>
+      <label for="demo-message">What are you looking for? <span class="field-note">(demo field)</span></label>
+      <textarea id="demo-message" name="message" rows="4" required></textarea>
+      <p class="form-error" id="inquiry-error" role="alert" hidden>Please complete the demo fields to see the confirmation state.</p>
+      <button class="button button-primary button-full" type="submit">Preview confirmation</button>
+      <p class="privacy-note">No information leaves this browser prototype.</p>
+    </form>
+    <div class="success-panel" id="inquiry-success" role="status" hidden>
+      <span class="success-icon" aria-hidden="true">✓</span><h3>Demo confirmation</h3><p>Your details were not sent or saved. This is a prototype state only.</p>
+      <button class="button button-secondary" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <script src="mock-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

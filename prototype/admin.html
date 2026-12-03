@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PYZ Admin — Design Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-site">
+  <a class="skip-link" href="#admin-main">Skip to content</a>
+  <div class="prototype-banner" role="note">DESIGN PROTOTYPE · NO AUTHENTICATION · NO PRODUCTION DATA</div>
+  <main class="admin-login-wrap" id="admin-main">
+    <section class="login-card" id="login-screen" aria-labelledby="login-title">
+      <a class="brand login-brand" href="index.html"><span class="brand-logo" aria-hidden="true" hidden><img data-brand-logo alt="" hidden></span><span class="brand-copy"><strong data-brand-name>PYZ Enterprises</strong><small>Catalogue administration</small></span></a>
+      <p class="eyebrow">Administrator access</p>
+      <h1 id="login-title">Sign in to manage the catalogue.</h1>
+      <p class="login-intro">This screen is a visual prototype. Authentication is not connected.</p>
+      <form class="form-stack" id="demo-login-form">
+        <label for="login-email">Email address</label>
+        <input id="login-email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+        <p class="form-error" id="login-error" role="alert" hidden>Enter any demo values to preview the dashboard. Nothing will be verified.</p>
+        <button class="button button-primary button-full" type="submit">Preview dashboard</button>
+      </form>
+      <p class="prototype-note">Demo only — do not enter a real password.</p>
+      <a class="back-link" href="index.html">← Return to public prototype</a>
+    </section>
+    <aside class="login-aside" aria-hidden="true"><span class="aside-label">ADMINISTRATION</span><div class="aside-lines"></div><p>Administrator workspace<br><strong>Product catalogue</strong></p></aside>
+  </main>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a class="brand admin-brand" href="admin.html"><span class="brand-logo" aria-hidden="true" hidden><img data-brand-logo alt="" hidden></span><span class="brand-copy"><strong data-brand-name>PYZ Enterprises</strong><small>Admin prototype</small></span></a>
+      <nav class="admin-nav" aria-label="Administrator navigation"><span class="nav-caption">CATALOGUE</span><a class="admin-nav-link active" data-admin-nav="products" href="#products"><span class="nav-icon" aria-hidden="true">▤</span>Products</a><a class="admin-nav-link" data-admin-nav="featured" href="#featured-products"><span class="nav-icon" aria-hidden="true">▣</span>Featured products</a><a class="admin-nav-link" data-admin-nav="identity" href="#site-identity"><span class="nav-icon" aria-hidden="true">◎</span>Site identity</a></nav>
+      <div class="sidebar-bottom"><span class="avatar">AD</span><span><strong>Admin preview</strong><small>Prototype session</small></span><button class="icon-button small-icon" id="sign-out" type="button" aria-label="Exit dashboard preview">↪</button></div>
+    </aside>
+    <section class="admin-main">
+      <header class="admin-topbar"><button class="mobile-nav-toggle admin-menu-toggle" id="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-sidebar">Menu</button><span class="breadcrumb" id="admin-breadcrumb">Admin <span>/</span> Products</span><a href="index.html" class="back-link">View public prototype ↗</a></header>
+      <main class="admin-content" id="products" tabindex="-1">
+        <div class="admin-page-heading"><div><p class="eyebrow">Catalogue</p><h1>Products</h1><p class="admin-subtitle">Create and maintain product listings.</p></div><button class="button button-primary" id="add-product" type="button"><span aria-hidden="true">＋</span> Add product</button></div>
+        <div class="admin-toolbar"><label class="search-field admin-search"><span class="sr-only">Search demo products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><input id="admin-search" type="search" placeholder="Search products"><kbd>/</kbd></label><span class="mock-label">MOCK DATA · LOCAL ONLY</span></div>
+        <div class="product-table-wrap"><table class="product-table"><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Visibility</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="admin-products"></tbody></table></div>
+        <div class="admin-empty" id="admin-empty" hidden><div class="empty-mark" aria-hidden="true">＋</div><h2>No products found</h2><p>Adjust your search or add a product.</p><button class="button button-secondary" id="empty-add-product" type="button">Add product</button></div>
+      </main>
+      <main class="admin-content featured-editor" id="featured-products" hidden tabindex="-1">
+        <div class="admin-page-heading"><div><p class="eyebrow">Homepage</p><h1>Featured products</h1><p class="admin-subtitle">Choose published listings for the homepage slider and set their display order.</p></div><a class="button button-secondary" href="index.html" target="_blank" rel="noreferrer">Preview public site ↗</a></div>
+        <section class="editor-panel featured-manager" aria-labelledby="featured-manager-title">
+          <div class="panel-heading"><div><p class="eyebrow">Homepage slider · demo</p><h2 id="featured-manager-title">Choose and arrange products</h2></div><span class="mock-label">SAVED IN THIS BROWSER ONLY</span></div>
+          <p class="field-help featured-manager-intro">Select a published catalogue listing to feature. Use the arrows to change its order. Unpublished listings cannot appear in the public slider.</p>
+          <div class="featured-admin-list" id="featured-admin-list"></div>
+          <div class="featured-admin-empty" id="featured-admin-empty" hidden><strong>No published products available</strong><p>Publish a product first to add it to the homepage slider.</p></div>
+        </section>
+        <p class="prototype-note">Product photos and uploads are not connected in this prototype; sample illustrations stand in for owner-provided images.</p>
+      </main>
+      <main class="admin-content admin-editor" id="product-editor" hidden tabindex="-1">
+        <form id="admin-product-form">
+          <input type="hidden" id="edit-product-id">
+          <div class="editor-header">
+            <div><button class="back-button" id="cancel-editor" type="button">← Products</button><p class="eyebrow">PRODUCT CATALOGUE · DEMO</p><h1 id="admin-form-title">Add product</h1><p class="admin-subtitle">Add the public listing information.</p></div>
+            <div class="editor-actions"><button class="button button-secondary" id="cancel-editor-top" type="button">Cancel</button><button class="button button-primary" type="submit">Save demo entry</button></div>
+          </div>
+          <div class="editor-grid">
+            <section class="editor-panel editor-fields" aria-labelledby="general-info-title">
+              <div class="panel-heading"><div><p class="eyebrow">Listing information</p><h2 id="general-info-title">General information</h2></div><span class="mock-label">LOCAL DEMO</span></div>
+              <label for="product-title">Title <span class="required-mark">*</span></label><input id="product-title" maxlength="100" required>
+              <label for="product-category">Category <span class="required-mark">*</span></label><input id="product-category" maxlength="60" required>
+              <label for="product-description">Short description <span class="required-mark">*</span></label><textarea id="product-description" rows="5" maxlength="240" required></textarea>
+              <p class="field-help">Add a concise summary that helps visitors identify the listing.</p>
+              <p class="form-error" id="product-form-error" role="alert" hidden>Complete the required fields.</p>
+            </section>
+            <aside class="editor-sidepanels">
+              <section class="editor-panel media-panel" aria-labelledby="media-title">
+                <div class="panel-heading"><div><p class="eyebrow">Optional</p><h2 id="media-title">Product image</h2></div></div>
+                <div class="media-placeholder"><span class="media-icon" aria-hidden="true">▧</span><strong>Optional image</strong><small>Image preview only. This prototype does not upload or save files.</small></div>
+              </section>
+              <section class="editor-panel visibility-panel" aria-labelledby="visibility-title">
+                <div class="panel-heading"><div><p class="eyebrow">Publishing</p><h2 id="visibility-title">Visibility</h2></div></div>
+                <label for="product-visibility">Catalogue status</label>
+                <select id="product-visibility" class="select-control"><option>Unpublished</option><option>Published</option></select>
+                <p class="field-help">Only published products appear in the public catalogue.</p>
+              </section>
+            </aside>
+          </div>
+        </form>
+      </main>
+      <main class="admin-content identity-editor" id="site-identity" hidden tabindex="-1">
+        <form id="identity-form">
+          <div class="editor-header">
+            <div><button class="back-button" id="identity-back" type="button">← Products</button><p class="eyebrow">WEBSITE SETTINGS · DEMO</p><h1>Site identity</h1><p class="admin-subtitle">Customize the name, catalogue descriptor, and optional logo shown on the public site.</p></div>
+            <div class="editor-actions"><button class="button button-secondary" id="identity-cancel" type="button">Cancel</button><button class="button button-primary" type="submit">Save identity</button></div>
+          </div>
+          <div class="editor-grid identity-grid">
+            <section class="editor-panel editor-fields" aria-labelledby="identity-details-title">
+              <div class="panel-heading"><div><p class="eyebrow">Public header</p><h2 id="identity-details-title">Brand details</h2></div></div>
+              <label for="identity-name">Display name</label><input id="identity-name" maxlength="80" required value="PYZ Enterprises">
+              <label for="identity-tagline">Catalogue descriptor</label><input id="identity-tagline" maxlength="100" required value="Communications catalogue">
+              <label for="identity-logo">Logo image <span class="field-help-inline">(optional)</span></label><input id="identity-logo" type="file" accept="image/png,image/jpeg,image/webp">
+              <button class="button button-secondary identity-remove-logo" id="identity-remove-logo" type="button">Remove logo</button>
+              <p class="field-help">Saved in this browser prototype only. No production storage is connected.</p>
+            </section>
+            <aside class="editor-panel identity-preview-panel" aria-labelledby="identity-preview-title">
+              <div class="panel-heading"><div><p class="eyebrow">Live preview</p><h2 id="identity-preview-title">Public header</h2></div></div>
+              <div class="identity-preview">
+                <div class="identity-preview-logo" id="identity-preview-logo"><span>Logo preview</span><img id="identity-logo-preview" alt="Local logo preview" hidden></div>
+                <div class="brand-copy"><strong id="identity-preview-name">PYZ Enterprises</strong><small id="identity-preview-tagline">Communications catalogue</small></div>
+              </div>
+              <p class="field-help">Edits are prototype-only and stay in this browser. Production upload rules and storage require approval.</p>
+              <div class="identity-color-strip" aria-hidden="true"><i></i><i></i><i></i></div>
+            </aside>
+          </div>
+        </form>
+      </main>
+    </section>
+  </div>
+
+  <dialog class="modal modal-narrow" id="confirm-modal" aria-labelledby="confirm-title">
+    <div class="modal-top"><span class="modal-kicker">VISIBILITY · DEMO</span><button class="icon-button" type="button" data-close-modal aria-label="Close">×</button></div>
+    <h2 id="confirm-title">Change product visibility?</h2><p id="confirm-copy" class="modal-intro">This changes only the local demo state.</p>
+    <div class="form-actions"><button class="button button-secondary" type="button" data-close-modal>Cancel</button><button class="button button-primary" id="confirm-visibility" type="button">Confirm</button></div>
+  </dialog>
+  <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  <script src="mock-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
