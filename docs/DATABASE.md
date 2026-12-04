@@ -1,6 +1,6 @@
 # Database Design and Migration Guide
 
-**Status:** Initial approved catalogue foundation applied to the Supabase Free test project; API-level access is not yet verified.  
+**Status:** Initial approved catalogue foundation applied to the Supabase Free test project; Data API responds and anonymous permissions are partially verified. Authenticated role tests remain pending.  
 **Cost boundary:** Supabase Free test project only. No paid plan, add-on, or upgrade is approved.  
 **Migration:** `supabase/migrations/202612030001_catalogue.sql`
 
@@ -57,9 +57,9 @@ There is no inquiry table, image table/bucket, document table, category table, o
 
 On 2026-12-04, the migration completed successfully in Supabase project `Project_Test` while the dashboard showed the Free plan. The Table Editor listed both `admin_users` and `catalogue_entries` afterward. After the owner recreated the Auth account, a read-only SQL Editor query confirmed the replacement administrator UID is present in `admin_users`. This confirms migration execution, table creation, and the current mapping only; direct API authorization tests and storage policies remain pending. No paid plan or add-on was activated.
 
-SQL behavior beyond successful execution, RLS behavior, and Supabase API access are not claimed as verified.
+Database integrity beyond successful migration, authenticated RLS, and publication filtering are not fully verified. Anonymous API results are recorded below; storage policies are still absent.
 
-The local application is configured with the project URL and publishable key in ignored `.env.local`. A direct REST request using that key returned HTTP 503 `PGRST002` (could not query the database for the schema cache). A dashboard SQL Editor `NOTIFY pgrst, 'reload schema'` command completed successfully, but the REST request still returned `PGRST002`. Do not treat the table editor or successful migration as proof that Data API/RLS policies work; repeat direct role-based API tests after the project API is healthy.
+The local application is configured with the project URL and publishable key in ignored `.env.local`. After the owner enabled the Data API, a direct REST request returned HTTP 200. Anonymous checks confirmed that approved public fields can be selected (the table currently has zero catalogue rows), while reads of `admin_users`, reads of `publication_status`, and catalogue inserts are denied with HTTP 401 / PostgreSQL code `42501`. These checks do not verify published-versus-draft/archive filtering or authenticated roles; those remain pending.
 
 ## Public query shape
 

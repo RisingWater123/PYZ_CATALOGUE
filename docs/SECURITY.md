@@ -1,6 +1,6 @@
 # Security Design and Verification
 
-**Status:** Initial database policies are applied; local cookie-based administrator sign-in and route checks are implemented. Direct Data API and authenticated login tests are not verified.  
+**Status:** Initial database policies are applied; local cookie-based administrator sign-in and route checks are implemented. Anonymous API boundaries are partially verified; authenticated role tests are pending.  
 **Cost boundary:** Security verification uses only the owner's separate Supabase Free test project. No paid service is required or approved.
 
 ## Trust boundaries
@@ -43,13 +43,13 @@ No image or document bucket/policy is created yet. Product galleries are an appr
 Run against the separate Free test project after applying the migration. Use the project's publishable/anon key for anonymous tests and non-privileged test credentials for the other roles. Never use or print the service-role key in the application/test output.
 
 1. Seed one published, one draft, and one archived test entry with clearly synthetic test values.
-2. As `anon`, query published rows and verify only approved columns are returned; direct attempts to select `publication_status` and write rows must fail; draft and archived records must not be returned by slug or list filters.
+2. As `anon`, query published rows and verify only approved columns are returned; direct attempts to select `publication_status` and write rows must fail; draft and archived records must not be returned by slug or list filters. Initial checks now confirm public-field reads work, while `admin_users`, `publication_status`, and catalogue writes are denied. The publication filter still needs fixture rows.
 3. Authenticate a non-admin test user. Verify published rows are readable; draft/archive and `admin_users` remain inaccessible; insert/update/delete attempts fail.
 4. Authenticate the mapped administrator. Verify drafts and archives can be read and catalogue create/update/publish/unpublish/archive operations succeed.
 5. Verify a second admin mapping fails and that non-admin users cannot add themselves to `admin_users`.
 6. Remove synthetic records and revoke test credentials after test completion.
 
-**Verification status (2026-12-04):** The migration ran successfully, both expected tables are visible in the Supabase Table Editor, and a read-only SQL Editor query confirms the replacement owner-created Auth user is mapped in `admin_users`. The owner’s sign-in attempt passed the app’s credential check but displayed the admin authorization error. A schema-cache reload command completed successfully in the dashboard, but a direct request to the Supabase REST endpoint using the configured publishable key still returns HTTP 503 `PGRST002`, so the app cannot complete its admin mapping check. API-level anonymous, non-admin, and mapped-admin authorization tests therefore remain unverified. Security is not complete until those tests pass against Supabase APIs.
+**Verification status (2026-12-04):** The migration ran successfully, both expected tables are visible in the Supabase Table Editor, and a read-only SQL Editor query confirms the replacement owner-created Auth user is mapped in `admin_users`. After the owner enabled the Data API, REST returned HTTP 200. Anonymous public-field reads returned HTTP 200 with zero rows; attempts to read `admin_users`, select `publication_status`, or insert catalogue rows returned HTTP 401 / code `42501`. The owner reports successful app login. Published-versus-unpublished filtering, authenticated non-admin denial, mapped-admin API operations, logout/expiry/recovery, and catalogue workflows have not been independently verified. Security remains incomplete until those checks pass.
 
 ## Official implementation references
 

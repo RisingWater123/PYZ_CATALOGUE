@@ -16,6 +16,12 @@ Project changes are recorded by phase. This file does not imply that approved sc
 - The app reached its post-auth authorization check, but the UI showed the authorization error. Direct REST still returns HTTP 503 `PGRST002`, so the app cannot verify the mapping. API-level RLS and complete login remain unverified.
 - A dashboard `NOTIFY pgrst, 'reload schema'` command completed successfully; the REST endpoint still returns `PGRST002` afterward.
 
+## 2026-12-04 — Data API restored and anonymous permission checks
+
+- The owner enabled the Data API. A direct REST request now returns HTTP 200.
+- Anonymous public-field reads return HTTP 200 with an empty result. Anonymous reads of `admin_users`, reads of `publication_status`, and catalogue inserts return HTTP 401 / PostgreSQL code `42501`.
+- The owner reports that administrator login now succeeds. Authenticated role tests and published/draft/archive visibility checks remain pending; no synthetic catalogue rows were added.
+
 ## 2026-12-03 — Phase 8 audit
 
 - Added the Phase 8 test register in `docs/TESTING.md` with functional, security, UI/accessibility, and technical findings.
